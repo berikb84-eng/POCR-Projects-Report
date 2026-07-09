@@ -1,0 +1,263 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПНХЗ — Портал отчётности по проектам</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0d1520;
+    --bg-panel: rgba(19, 29, 41, 0.88);
+    --line: #24384a;
+    --steel: #4f8fb3;
+    --steel-bright: #7fc4e8;
+    --amber: #e0973a;
+    --text: #dce6ee;
+    --muted: #7690a1;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('https://sputnik.kz/img/07e9/01/0e/49939723_0:29:1280:989_1920x0_80_0_0_2570385f0a952431b67dd893cf043a4a.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.28) saturate(0.9);
+    pointer-events: none;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .wrap {
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 26px;
+    margin-bottom: 40px;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 4vw, 34px);
+    letter-spacing: 0.5px;
+    margin: 0 0 10px;
+    color: #f2f6f9;
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .schema {
+    position: relative;
+    padding-left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .schema::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 16px;
+    bottom: 16px;
+    width: 2px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--steel) 0px, var(--steel) 8px,
+      transparent 8px, transparent 14px
+    );
+  }
+
+  .project {
+    position: relative;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    transition: border-color 0.2s ease;
+  }
+
+  .project::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--steel);
+  }
+
+  .project:hover { border-color: var(--steel); }
+
+  .project-title {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--steel-bright);
+    letter-spacing: 1px;
+  }
+
+  .name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: var(--text);
+  }
+
+  a.open {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 1px solid var(--steel);
+    color: var(--steel-bright);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  a.open:hover { background: var(--steel); color: #06141e; }
+
+  a.open.placeholder {
+    border-style: dashed;
+    color: var(--muted);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  footer {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 560px) {
+    .project { flex-direction: column; align-items: flex-start; gap: 10px; }
+    a.open { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">ПНХЗ · Отдел новых проектов</div>
+      <h1>Портал отчётности</h1>
+      <div class="subtitle">Сводный доступ к отчётной документации по инвестиционным проектам.</div>
+    </header>
+
+    <div class="schema" id="portal"></div>
+
+    <footer>
+      <span>ТОО «ПНХЗ» / КМГ</span>
+      <span>Внутренний доступ к отчётности</span>
+    </footer>
+  </div>
+
+<script>
+  // ЧТОБЫ ВСТАВИТЬ ССЫЛКУ: замените "#" на нужный URL в поле link.
+  const projects = [
+    { name: "Сеним-Д",        link: "https://cloud.pnhz.kz/index.php/s/9Z2dQmPbZax5AZ4" },
+    { name: "Печи",           link: "#" },
+    { name: "МЦК",            link: "#" },
+    { name: "МРП",            link: "#" },
+    { name: "ГОДТ",           link: "#" },
+    { name: "АСУТП",          link: "#" },
+    { name: "Расширение ПНХЗ", link: "#" },
+  ];
+
+  const portal = document.getElementById('portal');
+
+  projects.forEach((proj, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    const isPlaceholder = !proj.link || proj.link === '#';
+
+    const div = document.createElement('div');
+    div.className = 'project';
+    div.innerHTML = `
+      <span class="project-title">
+        <span class="num">${num}</span>
+        <span class="name">${proj.name}</span>
+      </span>
+      <a class="open ${isPlaceholder ? 'placeholder' : ''}"
+         href="${proj.link}" target="_blank" rel="noopener noreferrer">
+        ${isPlaceholder ? 'Ссылка не задана' : 'Открыть отчёт →'}
+      </a>
+    `;
+    portal.appendChild(div);
+  });
+</script>
+</body>
+</html>
